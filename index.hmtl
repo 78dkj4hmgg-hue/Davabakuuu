@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Diagnostic</title>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        
+        /* Şiddetli Flaş */
+        #flash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; z-index: 1000; pointer-events: none; }
+        
+        /* Jumpscare Görseli */
+        #scary-image {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://i.imgur.com/vHqY7pX.jpg') no-repeat center center; /* Buraya istediğin korkunç görselin linkini koyabilirsin */
+            background-size: cover; display: none; z-index: 2000;
+        }
+
+        .alert { width: 270px; background: rgba(245, 245, 245, 0.98); border-radius: 14px; text-align: center; z-index: 500; }
+        .content { padding: 20px; border-bottom: 0.5px solid #BCBCC0; }
+        .title { font-weight: 600; font-size: 17px; color: #000; }
+        .msg { font-size: 13px; color: #333; margin-top: 5px; }
+        .btn { width: 100%; padding: 12px; color: #007AFF; font-size: 17px; background: none; border: none; cursor: pointer; font-weight: 600; }
+
+        #terminal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; padding: 25px; box-sizing: border-box; background: #000; color: #ffffff; font-family: monospace; font-size: 14px; z-index: 100; overflow: hidden; }
+    </style>
+</head>
+<body onclick="startPrank()">
+
+    <div id="flash"></div>
+    <div id="scary-image"></div>
+
+    <div id="permissionBox" class="alert">
+        <div class="content">
+            <div class="title">Security Alert</div>
+            <div class="msg">System ID: 0x882. Hardware verification required.</div>
+        </div>
+        <button class="btn" onclick="startPrank()">Allow Access</button>
+    </div>
+
+    <div id="terminal"></div>
+
+    <audio id="scream"><source src="https://www.soundjay.com/human/sounds/person-screaming-3.mp3"></audio>
+    <audio id="glitch-sound" loop><source src="https://www.soundjay.com/misc/sounds/static-noise-1.mp3"></audio>
+
+    <script>
+        let isStarted = false;
+
+        function startPrank() {
+            if(isStarted) return;
+            isStarted = true;
+
+            // 1. Cızırtı Sesini Başlat
+            document.getElementById('glitch-sound').play();
+
+            document.getElementById('permissionBox').style.display = 'none';
+            document.getElementById('terminal').style.display = 'block';
+
+            // 2. ÇİFT ŞİDDETLİ FLAŞ
+            let f = document.getElementById('flash');
+            f.style.opacity = "1";
+            setTimeout(() => {
+                f.style.opacity = "0";
+                setTimeout(() => {
+                    f.style.opacity = "1";
+                    setTimeout(() => { f.style.opacity = "0"; f.style.transition = "opacity 1.5s"; }, 150);
+                }, 150);
+            }, 100);
+
+            // 3. Hintçe Akış
+            const hindiCodes = ["सिस्टम हैक", "डेटा ट्रांसफर", "कैमरा एक्सेस", "छवि सहेजी गई", "0x8F2A"];
+            let term = document.getElementById('terminal');
+            let j = 0;
+            let timer = setInterval(() => {
+                term.innerHTML += `> ${hindiCodes[Math.floor(Math.random() * hindiCodes.length)]} ... OK<br>`;
+                j++;
+                
+                // 4. JUMPSCARE ANI (Yaklaşık 3 saniye sonra)
+                if(j > 25) {
+                    clearInterval(timer);
+                    document.getElementById('glitch-sound').pause();
+                    
+                    // Çığlık ve Görsel Patlaması
+                    document.getElementById('scream').play();
+                    document.getElementById('scary-image').style.display = 'block';
+                    
+                    // Telefonun titremesi (Eğer destekliyorsa)
+                    if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
